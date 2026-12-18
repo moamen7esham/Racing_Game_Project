@@ -15,3 +15,8 @@ public class SportsCar extends Vehicle {
         super("Sports Car", 420, 300, 2.4, 40, 22);
     }
 
+    @Override
+    public void onCollision(Obstacle obstacle) {
+        reduceSpeedByFraction(obstacle.getImpact());
+        loseControl(CONTROL_LOSS_SECONDS);
+    }
