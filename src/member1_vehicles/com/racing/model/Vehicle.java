@@ -134,3 +134,12 @@ public abstract class Vehicle {
     public void onWallHit() {
         speed *= WALL_SPEED_KEEP;
     }
+
+    public boolean clampPosition(double minX, double minY, double maxX, double maxY) {
+        double nx = Math.max(minX, Math.min(maxX, x));
+        double ny = Math.max(minY, Math.min(maxY, y));
+        boolean hit = nx != x || ny != y;
+        x = nx;
+        y = ny;
+        return hit;
+    }
