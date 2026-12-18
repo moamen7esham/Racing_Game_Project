@@ -33,3 +33,12 @@ public class Main extends Application {
         stopRace();
         scene.setRoot(new SelectionView(this::startRace));
     }
+
+    private void startRace(RaceConfig config) {
+        stopRace();
+        currentRace = new RaceView(scene, config,
+                () -> startRace(config),
+                this::showMenu);
+        scene.setRoot(currentRace);
+        currentRace.start();
+    }
