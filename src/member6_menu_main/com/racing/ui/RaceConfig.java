@@ -22,3 +22,8 @@ public class RaceConfig {
         this.player2 = player2;
         this.laps = laps;
     }
+
+    public VehicleType getPlayer1() { return player1; }
+    public VehicleType getPlayer2() { return player2; }
+    public int getLaps() { return laps; }
+}
