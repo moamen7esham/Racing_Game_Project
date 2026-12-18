@@ -25,4 +25,8 @@ public class DriveInput {
         this.left = left;
         this.right = right;
     }
+
+    public void clear() {
+        set(false, false, false, false);
+    }
 }
