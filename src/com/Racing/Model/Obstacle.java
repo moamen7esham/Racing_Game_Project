@@ -22,3 +22,8 @@ public class Obstacle extends TrackObject {
         this.impact = impact;
     }
 
+    /** Base fraction (0..1) of speed an average vehicle loses when hitting this obstacle. */
+    public double getImpact() {
+        return impact;
+    }
+
