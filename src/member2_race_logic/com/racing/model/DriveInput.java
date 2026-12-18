@@ -18,4 +18,11 @@ public class DriveInput {
     public boolean isBrake() { return brake; }
     public boolean isLeft() { return left; }
     public boolean isRight() { return right; }
+
+    public void set(boolean accelerate, boolean brake, boolean left, boolean right) {
+        this.accelerate = accelerate;
+        this.brake = brake;
+        this.left = left;
+        this.right = right;
+    }
 }
