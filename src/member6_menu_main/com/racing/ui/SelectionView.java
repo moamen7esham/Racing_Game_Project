@@ -103,3 +103,13 @@ public class SelectionView extends VBox {
             chooser.setValue(initial);
             chooser.valueProperty().addListener((obs, oldValue, newValue) -> refresh());
 
+            speedBar.setStyle("-fx-accent: " + colorHex + ";");
+            accelerationBar.setStyle("-fx-accent: " + colorHex + ";");
+            handlingBar.setStyle("-fx-accent: " + colorHex + ";");
+
+            GridPane stats = new GridPane();
+            stats.setHgap(10);
+            stats.setVgap(8);
+            addStatRow(stats, 0, "Top speed", speedBar);
+            addStatRow(stats, 1, "Acceleration", accelerationBar);
+            addStatRow(stats, 2, "Handling", handlingBar);
