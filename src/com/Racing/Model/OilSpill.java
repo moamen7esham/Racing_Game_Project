@@ -15,3 +15,8 @@ public class OilSpill extends TrackObject {
         super(centerX, centerY, 56, 56);
     }
 
+    @Override
+    public void applyEffect(Vehicle vehicle) {
+        vehicle.loseControl(DURATION_SECONDS);
+    }
+
