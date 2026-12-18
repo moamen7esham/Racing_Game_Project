@@ -28,3 +28,8 @@ public class Main extends Application {
         showMenu();
         stage.show();
     }
+
+    private void showMenu() {
+        stopRace();
+        scene.setRoot(new SelectionView(this::startRace));
+    }
