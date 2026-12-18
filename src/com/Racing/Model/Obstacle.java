@@ -33,3 +33,8 @@ public class Obstacle extends TrackObject {
         deactivate();
     }
 
+    @Override
+    public TrackObjectType getType() {
+        return TrackObjectType.OBSTACLE;
+    }
+}
