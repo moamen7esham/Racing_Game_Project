@@ -63,4 +63,13 @@ class KeyboardControls {
             window.focusedProperty().removeListener(focusListener);
         }
     }
+
+    void applyTo(List<Player> players) {
+        players.get(0).getInput().set(
+                pressed.contains(KeyCode.W), pressed.contains(KeyCode.S),
+                pressed.contains(KeyCode.A), pressed.contains(KeyCode.D));
+        players.get(1).getInput().set(
+                pressed.contains(KeyCode.UP), pressed.contains(KeyCode.DOWN),
+                pressed.contains(KeyCode.LEFT), pressed.contains(KeyCode.RIGHT));
+    }
 }
