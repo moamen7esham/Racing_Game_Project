@@ -22,4 +22,6 @@ public class Player {
     public String getName() { return name; }
     public Vehicle getVehicle() { return vehicle; }
     public DriveInput getInput() { return input; }
+
+    public boolean hasFinished() { return finishTime >= 0; }
 }
