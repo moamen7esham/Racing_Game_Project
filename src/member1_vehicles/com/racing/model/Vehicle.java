@@ -104,3 +104,10 @@ public abstract class Vehicle {
         heading += direction * reverse * handling * speedFactor * dt;
         heading = normalizeAngle(heading);
     }
+
+    private static double moveToward(double value, double target, double maxDelta) {
+        if (Math.abs(target - value) <= maxDelta) {
+            return target;
+        }
+        return value + Math.signum(target - value) * maxDelta;
+    }
