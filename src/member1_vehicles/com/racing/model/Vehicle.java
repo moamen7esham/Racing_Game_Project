@@ -51,3 +51,7 @@ public abstract class Vehicle {
         this.length = length;
         this.width = width;
     }
+
+    public abstract void onCollision(Obstacle obstacle);
+
+    public abstract String getSpecialEffect();
