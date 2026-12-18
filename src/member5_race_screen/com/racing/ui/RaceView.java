@@ -53,4 +53,5 @@ public class RaceView extends BorderPane {
 
         controls = new KeyboardControls(scene, renderer::toggleDebug);
     }
+
 }
