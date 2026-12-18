@@ -148,4 +148,5 @@ public class Race {
     public int getTotalLaps() { return totalLaps; }
     public Player getWinner() { return winner; }
     public Track getTrack() { return track; }
+    public List<Player> getPlayers() { return Collections.unmodifiableList(players); }
 }
