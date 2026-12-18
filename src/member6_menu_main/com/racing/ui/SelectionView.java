@@ -42,3 +42,11 @@ public class SelectionView extends VBox {
         Label title = new Label("NEON NIGHT RACING");
         title.setStyle("-fx-font-size: 46px; -fx-font-weight: bold; -fx-text-fill: #e6edf3;"
                 + "-fx-effect: dropshadow(gaussian, #05d9e8, 16, 0.5, 0, 0);");
+
+        PlayerPanel player1 = new PlayerPanel("Player 1", "W / A / S / D", TrackRenderer.PLAYER_COLORS[0],
+                VehicleType.SPORTS_CAR);
+        PlayerPanel player2 = new PlayerPanel("Player 2", "Arrow keys", TrackRenderer.PLAYER_COLORS[1],
+                VehicleType.TRUCK);
+        HBox panels = new HBox(40, player1, player2);
+        panels.setAlignment(Pos.CENTER);
+
