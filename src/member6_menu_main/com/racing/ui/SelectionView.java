@@ -94,3 +94,12 @@ public class SelectionView extends VBox {
             Label controlsLabel = new Label("Controls: " + controls);
             controlsLabel.setStyle("-fx-text-fill: #8b949e;");
 
+            StackPane previewBox = new StackPane(previewCanvas);
+            previewBox.setStyle("-fx-background-color: #161b22; -fx-background-radius: 8;"
+                    + "-fx-border-color: #30363d; -fx-border-width: 1.5; -fx-border-radius: 8;");
+
+            chooser = new ComboBox<>(FXCollections.observableArrayList(VehicleType.values()));
+            chooser.setMaxWidth(Double.MAX_VALUE);
+            chooser.setValue(initial);
+            chooser.valueProperty().addListener((obs, oldValue, newValue) -> refresh());
+
