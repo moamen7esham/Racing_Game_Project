@@ -15,3 +15,11 @@ public abstract class TrackObject {
     private final double height;
     private boolean active = true;
 
+    protected TrackObject(double centerX, double centerY, double width, double height) {
+        this.x = centerX;
+        this.y = centerY;
+        this.width = width;
+        this.height = height;
+    }
+
+    
