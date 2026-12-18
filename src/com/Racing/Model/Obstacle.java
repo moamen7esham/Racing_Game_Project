@@ -13,3 +13,7 @@ public class Obstacle extends TrackObject {
 
     private final double impact;
 
+    public Obstacle(double centerX, double centerY) {
+        this(centerX, centerY, DEFAULT_IMPACT);
+    }
+
