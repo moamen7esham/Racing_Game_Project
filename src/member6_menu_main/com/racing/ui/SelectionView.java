@@ -14,3 +14,11 @@ package com.racing.ui;
 
 import com.racing.model.Vehicle;
 import com.racing.model.VehicleType;
+import javafx.collections.FXCollections;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
