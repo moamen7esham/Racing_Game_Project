@@ -20,3 +20,9 @@ package com.racing.model;
     public void onCollision(Obstacle obstacle) {
         reduceSpeedByFraction(obstacle.getImpact() * IMPACT_FACTOR);
     }
+
+    @Override
+    public String getSpecialEffect() {
+        return "Hitting an obstacle costs more speed";
+    }
+}
