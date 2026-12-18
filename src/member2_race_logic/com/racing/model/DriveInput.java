@@ -15,4 +15,5 @@ public class DriveInput {
     private boolean right;
 
     public boolean isAccelerate() { return accelerate; }
+    public boolean isBrake() { return brake; }
 }
