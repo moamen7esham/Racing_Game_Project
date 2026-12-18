@@ -11,3 +11,7 @@ package com.racing.model;
 public class OilSpill extends TrackObject {
     private static final double DURATION_SECONDS = 1.0;
 
+    public OilSpill(double centerX, double centerY) {
+        super(centerX, centerY, 56, 56);
+    }
+
