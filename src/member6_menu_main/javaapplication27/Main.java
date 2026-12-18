@@ -42,3 +42,11 @@ public class Main extends Application {
         scene.setRoot(currentRace);
         currentRace.start();
     }
+
+    private void stopRace() {
+        if (currentRace != null) {
+            currentRace.stop();
+            currentRace = null;
+        }
+    }
+}
