@@ -11,3 +11,13 @@ package com.racing.model;
 
 
 public abstract class Vehicle {
+    public static final double BOOST_MULTIPLIER = 1.5;
+    public static final double GRASS_FACTOR = 0.2;
+    public static final double REVERSE_FACTOR = 0.4;
+
+    private static final double BRAKE_DECELERATION = 420;
+    private static final double FRICTION = 110;
+    private static final double SLIDE_FRICTION = 25;
+    private static final double OVERSPEED_DECAY = 260;
+    private static final double WALL_SPEED_KEEP = 0.4;
+    private static final double MIN_STEER_FACTOR = 0.4;
