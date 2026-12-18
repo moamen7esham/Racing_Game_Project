@@ -26,3 +26,12 @@ public final class Rect {
         return new Rect(cx - width / 2, cy - height / 2, width, height);
     }
 
+    public double getX() { return x; }
+    public double getY() { return y; }
+    public double getWidth() { return width; }
+    public double getHeight() { return height; }
+    public double getMaxX() { return x + width; }
+    public double getMaxY() { return y + height; }
+    public double getCenterX() { return x + width / 2; }
+    public double getCenterY() { return y + height / 2; }
+
