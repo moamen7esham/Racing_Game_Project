@@ -42,4 +42,9 @@ class WinnerPopup extends VBox p
         setVisible(false);
     }
 
+    void show(Player winner) {
+        winnerName.setText(winner.getName() + "  (" + winner.getVehicle().getName() + ")");
+        winnerTime.setText("Total time: " + Race.formatTime(winner.getFinishTime()));
+        setVisible(true);
+    }
 }
