@@ -15,3 +15,8 @@ public class Boost extends TrackObject {
         super(centerX, centerY, 64, 32);
     }
 
+    @Override
+    public void applyEffect(Vehicle vehicle) {
+        vehicle.applyBoost(DURATION_SECONDS);
+    }
+
