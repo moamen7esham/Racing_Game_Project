@@ -32,4 +32,17 @@ class HudPanel extends VBox {
 
         getChildren().addAll(title, lap, speedBar, speed, status);
     }
+
+    void update(Player player, int totalLaps, int checkpointCount) {
+        Vehicle v = player.getVehicle();
+        int currentLap = Math.min(v.getLapsCompleted() + 1, totalLaps);
+        title.setText(player.getName() + " - " + v.getName());
+        lap.setText("Lap " + currentLap + "/" + totalLaps
+                + "  -  CP " + v.getCheckpointIndex() + "/" + checkpointCount);
+        double kmh = Math.abs(v.getSpeed()) * 0.5;
+        speed.setText((int) kmh + " km/h" + (v.getSpeed() < -1 ? "  (reverse)" : ""));
+        speedBar.setProgress(Math.min(1.0,
+                Math.abs(v.getSpeed()) / (v.getMaxSpeed() * Vehicle.BOOST_MULTIPLIER)));
+        status.setText(v.isOutOfControl() ? "SLIDING!" : v.isBoosted() ? "BOOST!" : " ");
+    }
 }
