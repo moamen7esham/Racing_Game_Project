@@ -117,3 +117,11 @@ public abstract class Vehicle {
         a %= twoPi;
         return a < 0 ? a + twoPi : a;
     }
+
+    public void applyBoost(double seconds) {
+        boostTimer = Math.max(boostTimer, seconds);
+    }
+
+    public void loseControl(double seconds) {
+        controlLossTimer = Math.max(controlLossTimer, seconds);
+    }
