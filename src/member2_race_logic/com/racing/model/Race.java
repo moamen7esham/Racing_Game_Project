@@ -145,4 +145,5 @@ public class Race {
 
     public State getState() { return state; }
     public double getRaceTime() { return raceTime; }
+    public int getTotalLaps() { return totalLaps; }
 }
