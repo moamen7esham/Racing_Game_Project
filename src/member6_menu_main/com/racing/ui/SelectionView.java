@@ -113,3 +113,10 @@ public class SelectionView extends VBox {
             addStatRow(stats, 0, "Top speed", speedBar);
             addStatRow(stats, 1, "Acceleration", accelerationBar);
             addStatRow(stats, 2, "Handling", handlingBar);
+
+            special.setWrapText(true);
+            special.setStyle("-fx-text-fill: #00f5d4; -fx-font-style: italic;");
+
+            getChildren().addAll(heading, controlsLabel, previewBox, chooser, stats, special);
+            refresh();
+        }
