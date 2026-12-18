@@ -134,4 +134,12 @@ public class Race {
         }
         return "";
     }
+
+    public static String formatTime(double seconds) {
+        int totalCentis = (int) Math.round(seconds * 100);
+        int minutes = totalCentis / 6000;
+        int secs = (totalCentis / 100) % 60;
+        int centis = totalCentis % 100;
+        return String.format("%d:%02d.%02d", minutes, secs, centis);
+    }
 }
