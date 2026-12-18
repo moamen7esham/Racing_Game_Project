@@ -111,3 +111,9 @@ public abstract class Vehicle {
         }
         return value + Math.signum(target - value) * maxDelta;
     }
+
+    private static double normalizeAngle(double a) {
+        double twoPi = Math.PI * 2;
+        a %= twoPi;
+        return a < 0 ? a + twoPi : a;
+    }
