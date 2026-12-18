@@ -64,3 +64,30 @@
         gc.setTextAlign(TextAlignment.CENTER);
         gc.fillText(player.getName().replace("Player ", "P"), v.getX(), v.getY() - length / 2 - 8);
     }
+    private static void drawSportsCar(GraphicsContext g, double length, double width, Color color) {
+        g.setFill(Color.BLACK);
+        g.fillRect(-length * 0.35, -width / 2 - 2, length * 0.22, 3);
+        g.fillRect(-length * 0.35, width / 2 - 1, length * 0.22, 3);
+        g.fillRect(length * 0.18, -width / 2 - 2, length * 0.22, 3);
+        g.fillRect(length * 0.18, width / 2 - 1, length * 0.22, 3);
+
+        g.setFill(color);
+        g.fillRoundRect(-length / 2, -width / 2, length, width, 12, 12);
+        g.setStroke(Color.WHITE);
+        g.setLineWidth(1.5);
+        g.strokeRoundRect(-length / 2, -width / 2, length, width, 12, 12);
+
+        g.setFill(Color.color(1, 1, 1, 0.85));
+        g.fillRect(-length / 2 + 4, -3, length - 8, 2);
+        g.fillRect(-length / 2 + 4, 1, length - 8, 2);
+
+        g.setFill(Color.web("#0d1117"));
+        g.fillRoundRect(-length * 0.05, -width / 2 + 3, length * 0.28, width - 6, 6, 6);
+
+        g.setFill(color.darker());
+        g.fillRect(-length / 2 - 2, -width / 2 + 1, 5, width - 2);
+
+        g.setFill(Color.web("#fff3b0"));
+        g.fillRect(length / 2 - 4, -width / 2 + 2, 4, 5);
+        g.fillRect(length / 2 - 4, width / 2 - 7, 4, 5);
+    }
