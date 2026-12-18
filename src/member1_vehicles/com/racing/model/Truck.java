@@ -17,3 +17,8 @@ public class Truck extends Vehicle {
         super("Truck", 300, 150, 1.7, 48, 28);
     }
 
+    @Override
+    public void onCollision(Obstacle obstacle) {
+        reduceSpeedByFraction(obstacle.getImpact() * IMPACT_FACTOR);
+    }
+
