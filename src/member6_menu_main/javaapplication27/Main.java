@@ -22,3 +22,9 @@ public class Main extends Application {
         double width = Math.min(Track.WIDTH, screen.getWidth());
         double height = Math.min(Track.HEIGHT + 110, screen.getHeight() - 40);
 
+        scene = new Scene(new Pane(), width, height);
+        stage.setTitle("Top-Down Racing");
+        stage.setScene(scene);
+        showMenu();
+        stage.show();
+    }
