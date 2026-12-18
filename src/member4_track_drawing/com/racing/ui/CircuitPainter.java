@@ -88,3 +88,37 @@
             }
         }
     }
+    void drawCheckpoints(Track track, Race race) {
+        gc.setFont(Font.font("Arial", FontWeight.BOLD, 16));
+        gc.setTextAlign(TextAlignment.CENTER);
+        for (int i = 0; i < track.getCheckpointCount(); i++) {
+            Rect cp = track.getCheckpoint(i);
+            gc.setFill(Color.color(1, 0.9, 0, 0.18));
+            gc.fillRect(cp.getX(), cp.getY(), cp.getWidth(), cp.getHeight());
+            gc.setStroke(Color.YELLOW);
+            gc.setLineWidth(2);
+            gc.strokeRect(cp.getX(), cp.getY(), cp.getWidth(), cp.getHeight());
+            gc.setFill(Color.WHITE);
+            gc.fillText("CP" + (i + 1), cp.getCenterX(), cp.getCenterY() + 5);
+        }
+
+        for (int playerIndex = 0; playerIndex < race.getPlayers().size(); playerIndex++) {
+            int nextIndex = race.getPlayers().get(playerIndex).getVehicle().getCheckpointIndex();
+            if (nextIndex >= track.getCheckpointCount()) {
+                continue;
+            }
+
+            Rect cp = track.getCheckpoint(nextIndex);
+            Color playerColor = Color.web(
+                    playerIndex == 0 ? TrackRenderer.PLAYER_COLORS[0] : TrackRenderer.PLAYER_COLORS[1]);
+            gc.setFill(Color.color(playerColor.getRed(), playerColor.getGreen(),
+                    playerColor.getBlue(), 0.42));
+            gc.fillRect(cp.getX(), cp.getY(), cp.getWidth(), cp.getHeight());
+            gc.setStroke(playerColor);
+            gc.setLineWidth(5);
+            gc.strokeRect(cp.getX(), cp.getY(), cp.getWidth(), cp.getHeight());
+            gc.setFill(playerColor);
+            gc.fillText("NEXT", cp.getCenterX(), cp.getCenterY() - 8);
+        }
+    }
+}
