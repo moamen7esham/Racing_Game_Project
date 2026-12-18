@@ -66,3 +66,14 @@
         gc.fillText(">>>", (outer.getCenterX() + 220), (island.getMaxY() + outer.getMaxY()) / 2 + 12);
         gc.fillText("<<<", (outer.getCenterX() - 60), (outer.getY() + island.getY()) / 2 + 12);
     }
+    private void drawKerb(Rect r, Color accent, double arc) {
+        gc.setLineWidth(5);
+        gc.setStroke(accent);
+        gc.setLineDashes(20, 20);
+        gc.strokeRoundRect(r.getX(), r.getY(), r.getWidth(), r.getHeight(), arc, arc);
+        gc.setStroke(Color.web("#e6edf3"));
+        gc.setLineDashOffset(20);
+        gc.strokeRoundRect(r.getX(), r.getY(), r.getWidth(), r.getHeight(), arc, arc);
+        gc.setLineDashOffset(0);
+        gc.setLineDashes((double[]) null);
+    }
