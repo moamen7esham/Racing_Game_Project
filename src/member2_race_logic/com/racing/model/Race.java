@@ -147,4 +147,5 @@ public class Race {
     public double getRaceTime() { return raceTime; }
     public int getTotalLaps() { return totalLaps; }
     public Player getWinner() { return winner; }
+    public Track getTrack() { return track; }
 }
