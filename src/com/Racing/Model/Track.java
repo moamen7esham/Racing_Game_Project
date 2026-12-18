@@ -28,6 +28,17 @@ public class Track {
     public static final double WIDTH = 1200;
     public static final double HEIGHT = 800;
 
+    public static final class StartPosition {
+        private final double x;
+        private final double y;
+        private final double heading;
+
+        public StartPosition(double x, double y, double heading) {
+            this.x = x;
+            this.y = y;
+            this.heading = heading;
+        }
+
     public static Track createDefault() {
         Rect outer = new Rect(10, 10, 1180, 780);
         Rect island = new Rect(370, 290, 460, 220);
