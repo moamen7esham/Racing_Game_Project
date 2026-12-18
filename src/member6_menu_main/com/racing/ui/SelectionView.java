@@ -146,3 +146,15 @@ public class SelectionView extends VBox {
             grid.add(label, 0, row);
             grid.add(bar, 1, row);
         }
+
+        private static double maxOf(int stat) {
+            double max = 0;
+            for (VehicleType type : VehicleType.values()) {
+                Vehicle v = type.create();
+                double value = stat == 0 ? v.getMaxSpeed() : stat == 1 ? v.getAcceleration() : v.getHandling();
+                max = Math.max(max, value);
+            }
+            return max;
+        }
+    }
+}
