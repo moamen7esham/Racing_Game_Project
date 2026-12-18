@@ -46,4 +46,13 @@ class KeyboardControls {
             }
         };
     }
+
+    void attach() {
+        scene.addEventFilter(KeyEvent.KEY_PRESSED, keyPressedFilter);
+        scene.addEventFilter(KeyEvent.KEY_RELEASED, keyReleasedFilter);
+        window = scene.getWindow();
+        if (window != null) {
+            window.focusedProperty().addListener(focusListener);
+        }
+    }
 }
