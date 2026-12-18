@@ -25,4 +25,8 @@ public class Player {
 
     public boolean hasFinished() { return finishTime >= 0; }
     public double getFinishTime() { return finishTime; }
+
+    void markFinished(double raceTime) {
+        this.finishTime = raceTime;
+    }
 }
