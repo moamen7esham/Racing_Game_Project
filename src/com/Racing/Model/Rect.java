@@ -8,3 +8,9 @@ package com.racing.model;
  *
  * @author User
  */
+public final class Rect {
+    private final double x;
+    private final double y;
+    private final double width;
+    private final double height;
+
