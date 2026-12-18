@@ -13,4 +13,9 @@ public class Player {
     private final Vehicle vehicle;
     private final DriveInput input = new DriveInput();
     private double finishTime = -1;
+
+    public Player(String name, Vehicle vehicle) {
+        this.name = name;
+        this.vehicle = vehicle;
+    }
 }
