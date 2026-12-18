@@ -67,3 +67,28 @@ public abstract class Vehicle {
 
         if (controlLossTimer > 0) {
             speed = moveToward(speed, 0, SLIDE_FRICTION * dt);
+        } else {
+            if (input.isAccelerate()) {
+                speed += acceleration * dt;
+            } else if (input.isBrake()) {
+                if (speed > 0) {
+                    speed -= BRAKE_DECELERATION * dt;
+                } else {
+                    speed -= acceleration * dt;
+                }
+            } else {
+                speed = moveToward(speed, 0, FRICTION * dt);
+            }
+            steer(dt, input);
+        }
+
+        if (speed > limit) {
+            speed = Math.max(limit, previousSpeed - OVERSPEED_DECAY * dt);
+        }
+        if (speed < -reverseLimit) {
+            speed = Math.min(-reverseLimit, previousSpeed + OVERSPEED_DECAY * dt);
+        }
+
+        x += Math.cos(heading) * speed * dt;
+        y += Math.sin(heading) * speed * dt;
+    }
