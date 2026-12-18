@@ -24,4 +24,5 @@ public class Player {
     public DriveInput getInput() { return input; }
 
     public boolean hasFinished() { return finishTime >= 0; }
+    public double getFinishTime() { return finishTime; }
 }
