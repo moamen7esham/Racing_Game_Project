@@ -143,3 +143,31 @@ public abstract class Vehicle {
         y = ny;
         return hit;
     }
+
+    public boolean pushOutOf(Rect box) {
+        double half = (length + width) / 4.0;
+        double minX = box.getX() - half;
+        double maxX = box.getMaxX() + half;
+        double minY = box.getY() - half;
+        double maxY = box.getMaxY() + half;
+
+        if (x > minX && x < maxX && y > minY && y < maxY) {
+            double leftPen = x - minX;
+            double rightPen = maxX - x;
+            double topPen = y - minY;
+            double bottomPen = maxY - y;
+
+            double minPen = Math.min(Math.min(leftPen, rightPen), Math.min(topPen, bottomPen));
+            if (minPen == leftPen) {
+                x = minX;
+            } else if (minPen == rightPen) {
+                x = maxX;
+            } else if (minPen == topPen) {
+                y = minY;
+            } else {
+                y = maxY;
+            }
+            return true;
+        }
+        return false;
+    }
