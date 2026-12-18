@@ -11,3 +11,8 @@ import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+
+public class Main extends Application {
+    private Scene scene;
+    private RaceView currentRace;
+
