@@ -23,3 +23,7 @@ public abstract class TrackObject {
     }
 
     
+    public abstract void applyEffect(Vehicle vehicle);
+
+    public abstract TrackObjectType getType();
+
