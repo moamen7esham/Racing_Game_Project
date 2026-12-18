@@ -16,3 +16,9 @@ public class Main extends Application {
     private Scene scene;
     private RaceView currentRace;
 
+    @Override
+    public void start(Stage stage) {
+        Rectangle2D screen = Screen.getPrimary().getVisualBounds();
+        double width = Math.min(Track.WIDTH, screen.getWidth());
+        double height = Math.min(Track.HEIGHT + 110, screen.getHeight() - 40);
+
