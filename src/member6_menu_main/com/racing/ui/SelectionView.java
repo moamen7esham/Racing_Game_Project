@@ -38,3 +38,7 @@ public class SelectionView extends VBox {
         setSpacing(22);
         setPadding(new Insets(24));
         setStyle("-fx-background-color: linear-gradient(to bottom, #0d1117, #161b22);");
+
+        Label title = new Label("NEON NIGHT RACING");
+        title.setStyle("-fx-font-size: 46px; -fx-font-weight: bold; -fx-text-fill: #e6edf3;"
+                + "-fx-effect: dropshadow(gaussian, #05d9e8, 16, 0.5, 0, 0);");
