@@ -120,3 +120,7 @@ public class SelectionView extends VBox {
             getChildren().addAll(heading, controlsLabel, previewBox, chooser, stats, special);
             refresh();
         }
+
+        VehicleType getSelected() {
+            return chooser.getValue();
+        }
