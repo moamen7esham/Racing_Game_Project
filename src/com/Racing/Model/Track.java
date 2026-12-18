@@ -39,6 +39,11 @@ public class Track {
             this.heading = heading;
         }
 
+        public double getX() { return x; }
+        public double getY() { return y; }
+        public double getHeading() { return heading; }
+    }
+
     public static Track createDefault() {
         Rect outer = new Rect(10, 10, 1180, 780);
         Rect island = new Rect(370, 290, 460, 220);
