@@ -38,3 +38,16 @@ public abstract class Vehicle {
 
     private double boostTimer;
     private double controlLossTimer;
+
+    protected Vehicle(String name, double maxSpeed, double acceleration, double handling,
+                      double length, double width) {
+        if (maxSpeed <= 0 || acceleration <= 0 || handling <= 0) {
+            throw new IllegalArgumentException("Vehicle stats must be positive");
+        }
+        this.name = name;
+        this.maxSpeed = maxSpeed;
+        this.acceleration = acceleration;
+        this.handling = handling;
+        this.length = length;
+        this.width = width;
+    }
