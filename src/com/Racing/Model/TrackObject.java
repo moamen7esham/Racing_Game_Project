@@ -8,3 +8,10 @@ package com.racing.model;
  *
  * @author User
  */
+public abstract class TrackObject {
+    private final double x;
+    private final double y;
+    private final double width;
+    private final double height;
+    private boolean active = true;
+
