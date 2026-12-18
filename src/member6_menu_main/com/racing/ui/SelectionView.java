@@ -50,3 +50,10 @@ public class SelectionView extends VBox {
         HBox panels = new HBox(40, player1, player2);
         panels.setAlignment(Pos.CENTER);
 
+        ComboBox<Integer> laps = new ComboBox<>(FXCollections.observableArrayList(1, 3, 5));
+        laps.setValue(3);
+        laps.setStyle("-fx-font-size: 14px; -fx-font-weight: bold;");
+        Label lapsLabel = new Label("Number of laps:");
+        lapsLabel.setStyle("-fx-text-fill: #e6edf3; -fx-font-size: 16px; -fx-font-weight: bold;");
+        HBox lapsBox = new HBox(12, lapsLabel, laps);
+        lapsBox.setAlignment(Pos.CENTER);
