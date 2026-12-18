@@ -1,0 +1,36 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.racing.model;
+
+/**
+ *
+ * @author User
+ */
+
+
+
+
+
+
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class Race {
+    public enum State { COUNTDOWN, RACING, FINISHED }
+
+    public static final double COUNTDOWN_SECONDS = 3.0;
+    private static final double GO_DISPLAY_SECONDS = 0.8;
+
+    private final Track track;
+    private final List<Player> players;
+    private final int totalLaps;
+
+    private State state = State.COUNTDOWN;
+    private double countdownRemaining = COUNTDOWN_SECONDS;
+    private double raceTime = 0;
+    private Player winner;
+}
