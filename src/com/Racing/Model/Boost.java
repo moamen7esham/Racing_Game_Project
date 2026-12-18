@@ -20,3 +20,8 @@ public class Boost extends TrackObject {
         vehicle.applyBoost(DURATION_SECONDS);
     }
 
+    @Override
+    public TrackObjectType getType() {
+        return TrackObjectType.BOOST;
+    }
+}
