@@ -27,3 +27,14 @@
         gc.setLineWidth(6);
         gc.strokeRect(0, 0, Track.WIDTH, Track.HEIGHT);
     }
+
+    private void drawTurnBarriers(List<Rect> barriers, Rect island) {
+        for (Rect b : barriers) {
+            if (b == island) {
+                continue;
+            }
+            gc.setFill(Color.web("#161b22"));
+            gc.fillRoundRect(b.getX(), b.getY(), b.getWidth(), b.getHeight(), 16, 16);
+            drawKerb(b, Color.web("#ffd60a"), 16);
+        }
+    }
