@@ -130,3 +130,7 @@ public abstract class Vehicle {
         double f = Math.max(0, Math.min(1, fraction));
         speed *= (1 - f);
     }
+
+    public void onWallHit() {
+        speed *= WALL_SPEED_KEEP;
+    }
