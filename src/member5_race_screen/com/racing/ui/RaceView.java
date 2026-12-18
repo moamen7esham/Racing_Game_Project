@@ -131,4 +131,15 @@ public class RaceView extends BorderPane {
             timer.stop();
         }
     }
+
+    private void updateHud() {
+        int checkpointCount = race.getTrack().getCheckpointCount();
+        hud1.update(race.getPlayers().get(0), race.getTotalLaps(), checkpointCount);
+        hud2.update(race.getPlayers().get(1), race.getTotalLaps(), checkpointCount);
+        timerLabel.setText(Race.formatTime(race.getRaceTime()));
+
+        String text = race.getCountdownText();
+        countdownLabel.setText(text);
+        countdownLabel.setVisible(!text.isEmpty());
+    }
 }
