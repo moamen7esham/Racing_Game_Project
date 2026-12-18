@@ -137,3 +137,12 @@ public class SelectionView extends VBox {
             TrackRenderer.drawVehiclePreview(g, v, Color.web(colorHex),
                     previewCanvas.getWidth() / 2, previewCanvas.getHeight() / 2, 2.2);
         }
+
+        private static void addStatRow(GridPane grid, int row, String text, ProgressBar bar) {
+            Label label = new Label(text);
+            label.setStyle("-fx-text-fill: #e6edf3;");
+            label.setPrefWidth(100);
+            bar.setPrefWidth(190);
+            grid.add(label, 0, row);
+            grid.add(bar, 1, row);
+        }
