@@ -3,3 +3,6 @@
         objects = new ObjectPainter(gc);
         vehicles = new VehiclePainter(gc);
     }
+    public void toggleDebug() {
+        debug = !debug;
+    }
