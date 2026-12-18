@@ -20,3 +20,8 @@ public class OilSpill extends TrackObject {
         vehicle.loseControl(DURATION_SECONDS);
     }
 
+    @Override
+    public TrackObjectType getType() {
+        return TrackObjectType.OIL_SPILL;
+    }
+}
