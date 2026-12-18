@@ -19,3 +19,6 @@
             vehicles.drawVehicle(race.getPlayers().get(i), Color.web(PLAYER_COLORS[i % PLAYER_COLORS.length]));
         }
     }
+    public static void drawVehiclePreview(GraphicsContext g, Vehicle v, Color color, double cx, double cy, double scale) {
+        VehiclePainter.drawVehiclePreview(g, v, color, cx, cy, scale);
+    }
