@@ -142,4 +142,6 @@ public class Race {
         int centis = totalCentis % 100;
         return String.format("%d:%02d.%02d", minutes, secs, centis);
     }
+
+    public State getState() { return state; }
 }
