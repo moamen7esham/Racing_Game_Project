@@ -20,3 +20,12 @@ public enum VehicleType {
     }
 
     
+    public Vehicle create() {
+        switch (this) {
+            case SPORTS_CAR: return new SportsCar();
+            case TRUCK: return new Truck();
+            case BIKE: return new Bike();
+            default: throw new IllegalStateException("Unknown vehicle type " + this);
+        }
+    }
+
