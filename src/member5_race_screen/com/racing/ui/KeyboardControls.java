@@ -55,4 +55,12 @@ class KeyboardControls {
             window.focusedProperty().addListener(focusListener);
         }
     }
+
+    void detach() {
+        scene.removeEventFilter(KeyEvent.KEY_PRESSED, keyPressedFilter);
+        scene.removeEventFilter(KeyEvent.KEY_RELEASED, keyReleasedFilter);
+        if (window != null) {
+            window.focusedProperty().removeListener(focusListener);
+        }
+    }
 }
