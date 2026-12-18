@@ -57,3 +57,13 @@ public class SelectionView extends VBox {
         lapsLabel.setStyle("-fx-text-fill: #e6edf3; -fx-font-size: 16px; -fx-font-weight: bold;");
         HBox lapsBox = new HBox(12, lapsLabel, laps);
         lapsBox.setAlignment(Pos.CENTER);
+
+        Button start = new Button("START RACE");
+        start.setStyle("-fx-font-size: 22px; -fx-font-weight: bold; -fx-background-color: #00f5d4;"
+                + "-fx-text-fill: #0d1117; -fx-padding: 12 44; -fx-background-radius: 8;"
+                + "-fx-effect: dropshadow(gaussian, #00f5d4, 12, 0.4, 0, 0);");
+        start.setOnAction(e -> onStart.accept(
+                new RaceConfig(player1.getSelected(), player2.getSelected(), laps.getValue())));
+
+        getChildren().addAll(title, panels, lapsBox, start);
+    }
