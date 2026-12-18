@@ -1,3 +1,21 @@
+package com.racing.ui;
+
+import com.racing.model.Race;
+import com.racing.model.Rect;
+import com.racing.model.Track;
+import java.util.List;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+import javafx.scene.text.TextAlignment;
+
+class CircuitPainter {
+    private final GraphicsContext gc;
+    private static final Color BG_OUTER = Color.web("#090b10");
+    private static final Color ROAD = Color.web("#252a34");
+    private static final Color BG_ISLAND = Color.web("#161b22");
+
     CircuitPainter(GraphicsContext gc) {
         this.gc = gc;
     }

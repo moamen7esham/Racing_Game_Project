@@ -1,3 +1,19 @@
+package com.racing.ui;
+
+import com.racing.model.Bike;
+import com.racing.model.Player;
+import com.racing.model.SportsCar;
+import com.racing.model.Truck;
+import com.racing.model.Vehicle;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+import javafx.scene.text.TextAlignment;
+
+class VehiclePainter {
+    private final GraphicsContext gc;
+
     VehiclePainter(GraphicsContext gc) {
         this.gc = gc;
     }
@@ -136,3 +152,4 @@
         g.setFill(Color.web("#fff3b0"));
         g.fillOval(length * 0.32, -2.5, 4, 5);
     }
+}

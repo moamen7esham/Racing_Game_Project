@@ -1,0 +1,15 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Launch Racing Game",
+            "request": "launch",
+            "mainClass": "javaapplication27.JavaApplication27",
+            "javaExec": "C:\\Program Files\\Eclipse Adoptium\\jdk-11.0.32.101-hotspot\\bin\\java.exe",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal",
+            "vmArgs": "--module-path ${workspaceFolder}/lib/javafx-sdk-17.0.16/lib --add-modules javafx.controls,javafx.fxml,javafx.graphics,javafx.media,javafx.swing,javafx.web"
+        }
+    ]
+}

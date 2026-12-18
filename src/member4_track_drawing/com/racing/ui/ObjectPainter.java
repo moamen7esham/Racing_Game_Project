@@ -1,3 +1,15 @@
+package com.racing.ui;
+
+import com.racing.model.TrackObject;
+import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
+import javafx.scene.text.TextAlignment;
+
+class ObjectPainter {
+    private final GraphicsContext gc;
+
     ObjectPainter(GraphicsContext gc) {
         this.gc = gc;
     }

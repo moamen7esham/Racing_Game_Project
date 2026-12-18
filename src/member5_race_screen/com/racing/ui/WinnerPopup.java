@@ -10,7 +10,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 
-class WinnerPopup extends VBox p
+class WinnerPopup extends VBox
 {
     private final Label winnerName = new Label();
     private final Label winnerTime = new Label();

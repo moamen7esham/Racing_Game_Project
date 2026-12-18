@@ -14,6 +14,7 @@ import com.racing.ui.RaceView;
 import com.racing.ui.SelectionView;
 import javafx.application.Application;
 import javafx.geometry.Rectangle2D;
+import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Screen;
@@ -25,6 +26,7 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) {
+        Platform.setImplicitExit(false);
         Rectangle2D screen = Screen.getPrimary().getVisualBounds();
         double width = Math.min(Track.WIDTH, screen.getWidth());
         double height = Math.min(Track.HEIGHT + 110, screen.getHeight() - 40);
@@ -32,6 +34,7 @@ public class Main extends Application {
         scene = new Scene(new Pane(), width, height);
         stage.setTitle("Top-Down Racing");
         stage.setScene(scene);
+        stage.setOnCloseRequest(e -> Platform.exit());
         showMenu();
         stage.show();
     }

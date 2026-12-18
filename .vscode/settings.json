@@ -1,0 +1,13 @@
+{
+    "java.project.sourcePaths": [
+        "src/member1_vehicles",
+        "src/member2_race_logic",
+        "src/member3_track",
+        "src/member4_track_drawing",
+        "src/member5_race_screen",
+        "src/member6_menu_main"
+    ],
+    "java.project.referencedLibraries": [
+        "lib/javafx-sdk-17.0.16/lib/*.jar"
+    ]
+}
