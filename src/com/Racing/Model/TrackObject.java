@@ -37,3 +37,7 @@ public abstract class TrackObject {
 
     protected void deactivate() { active = false; }
 
+    public Rect getBounds() {
+        return Rect.centered(x, y, width, height);
+    }
+}
