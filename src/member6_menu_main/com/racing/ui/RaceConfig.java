@@ -16,3 +16,9 @@ public class RaceConfig {
     private final VehicleType player1;
     private final VehicleType player2;
     private final int laps;
+
+    public RaceConfig(VehicleType player1, VehicleType player2, int laps) {
+        this.player1 = player1;
+        this.player2 = player2;
+        this.laps = laps;
+    }
