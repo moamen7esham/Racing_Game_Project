@@ -125,3 +125,8 @@ public abstract class Vehicle {
     public void loseControl(double seconds) {
         controlLossTimer = Math.max(controlLossTimer, seconds);
     }
+
+    protected void reduceSpeedByFraction(double fraction) {
+        double f = Math.max(0, Math.min(1, fraction));
+        speed *= (1 - f);
+    }
