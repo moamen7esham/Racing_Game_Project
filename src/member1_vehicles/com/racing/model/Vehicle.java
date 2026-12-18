@@ -171,3 +171,43 @@ public abstract class Vehicle {
         }
         return false;
     }
+
+    public void passCheckpoint() {
+        checkpointIndex++;
+    }
+
+    public void completeLap() {
+        lapsCompleted++;
+        checkpointIndex = 0;
+    }
+
+    public void resetTo(double startX, double startY, double startHeading) {
+        x = startX;
+        y = startY;
+        heading = normalizeAngle(startHeading);
+        speed = 0;
+        lapsCompleted = 0;
+        checkpointIndex = 0;
+        boostTimer = 0;
+        controlLossTimer = 0;
+    }
+
+    public String getName() { return name; }
+    public double getMaxSpeed() { return maxSpeed; }
+    public double getAcceleration() { return acceleration; }
+    public double getHandling() { return handling; }
+    public double getLength() { return length; }
+    public double getWidth() { return width; }
+    public double getX() { return x; }
+    public double getY() { return y; }
+    public double getHeading() { return heading; }
+    public double getSpeed() { return speed; }
+    public int getLapsCompleted() { return lapsCompleted; }
+    public int getCheckpointIndex() { return checkpointIndex; }
+    public boolean isBoosted() { return boostTimer > 0; }
+    public boolean isOutOfControl() { return controlLossTimer > 0; }
+
+    public Rect getBounds() {
+        double size = (length + width) / 2;
+        return Rect.centered(x, y, size, size);
+    }
