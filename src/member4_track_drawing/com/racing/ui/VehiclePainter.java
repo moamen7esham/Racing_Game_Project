@@ -16,3 +16,51 @@
         }
         g.restore();
     }
+    void drawVehicle(Player player, Color color) {
+        Vehicle v = player.getVehicle();
+        double length = v.getLength();
+        double width = v.getWidth();
+
+        gc.save();
+        gc.translate(v.getX(), v.getY());
+        gc.rotate(Math.toDegrees(v.getHeading()));
+
+        if (v.isOutOfControl()) {
+            gc.setFill(Color.color(0.8, 0.8, 0.85, 0.35));
+            gc.fillOval(-length / 2 - 14, -width / 2 - 4, 14, 14);
+            gc.fillOval(-length / 2 - 22, width / 2 - 10, 12, 12);
+        }
+
+        if (v.isBoosted()) {
+            gc.setFill(Color.web("#00f5d4"));
+            gc.fillPolygon(
+                    new double[]{-length / 2, -length / 2 - 22, -length / 2},
+                    new double[]{-width / 3, 0, width / 3}, 3);
+            gc.setFill(Color.WHITE);
+            gc.fillPolygon(
+                    new double[]{-length / 2, -length / 2 - 12, -length / 2},
+                    new double[]{-width / 5, 0, width / 5}, 3);
+        }
+
+        if (v instanceof Truck) {
+            drawTruck(gc, length, width, color);
+        } else if (v instanceof Bike) {
+            drawBike(gc, length, width, color);
+        } else {
+            drawSportsCar(gc, length, width, color);
+        }
+
+        if (v.isOutOfControl()) {
+            gc.setStroke(Color.YELLOW);
+            gc.setLineWidth(2);
+            gc.setLineDashes(6, 4);
+            gc.strokeOval(-length / 2 - 6, -length / 2 - 6, length + 12, length + 12);
+            gc.setLineDashes((double[]) null);
+        }
+        gc.restore();
+
+        gc.setFill(Color.WHITE);
+        gc.setFont(Font.font("Arial", FontWeight.BOLD, 13));
+        gc.setTextAlign(TextAlignment.CENTER);
+        gc.fillText(player.getName().replace("Player ", "P"), v.getX(), v.getY() - length / 2 - 8);
+    }
