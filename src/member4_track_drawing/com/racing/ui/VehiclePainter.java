@@ -91,3 +91,27 @@
         g.fillRect(length / 2 - 4, -width / 2 + 2, 4, 5);
         g.fillRect(length / 2 - 4, width / 2 - 7, 4, 5);
     }
+    private static void drawTruck(GraphicsContext g, double length, double width, Color color) {
+        g.setFill(Color.BLACK);
+        g.fillRect(-length * 0.38, -width / 2 - 3, length * 0.25, 4);
+        g.fillRect(-length * 0.38, width / 2 - 1, length * 0.25, 4);
+        g.fillRect(length * 0.15, -width / 2 - 3, length * 0.25, 4);
+        g.fillRect(length * 0.15, width / 2 - 1, length * 0.25, 4);
+
+        g.setFill(color.darker());
+        g.fillRoundRect(-length / 2, -width / 2, length * 0.62, width, 4, 4);
+        g.setStroke(Color.BLACK);
+        g.setLineWidth(2);
+        g.strokeRoundRect(-length / 2, -width / 2, length * 0.62, width, 4, 4);
+
+        g.setFill(color);
+        g.fillRoundRect(length * 0.12, -width / 2 + 1, length * 0.38, width - 2, 6, 6);
+        g.strokeRoundRect(length * 0.12, -width / 2 + 1, length * 0.38, width - 2, 6, 6);
+
+        g.setFill(Color.web("#0d1117"));
+        g.fillRect(length * 0.28, -width / 2 + 4, length * 0.16, width - 8);
+
+        g.setFill(Color.web("#fff3b0"));
+        g.fillRect(length / 2 - 3, -width / 2 + 3, 3, 6);
+        g.fillRect(length / 2 - 3, width / 2 - 9, 3, 6);
+    }
