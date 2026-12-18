@@ -27,3 +27,9 @@ public class Obstacle extends TrackObject {
         return impact;
     }
 
+    @Override
+    public void applyEffect(Vehicle vehicle) {
+        vehicle.onCollision(this);
+        deactivate();
+    }
+
