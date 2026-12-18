@@ -33,4 +33,20 @@ public class Race {
     private double countdownRemaining = COUNTDOWN_SECONDS;
     private double raceTime = 0;
     private Player winner;
+
+    public Race(Track track, List<Player> players, int totalLaps) {
+        if (totalLaps < 1) {
+            throw new IllegalArgumentException("At least one lap is required");
+        }
+        if (players.size() > track.getStartSlots()) {
+            throw new IllegalArgumentException("Not enough start positions for all players");
+        }
+        this.track = track;
+        this.players = new ArrayList<>(players);
+        this.totalLaps = totalLaps;
+        for (int i = 0; i < this.players.size(); i++) {
+            Track.StartPosition p = track.getStartPosition(i);
+            this.players.get(i).getVehicle().resetTo(p.getX(), p.getY(), p.getHeading());
+        }
+    }
 }
