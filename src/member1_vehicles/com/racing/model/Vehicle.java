@@ -21,6 +21,7 @@ public abstract class Vehicle {
     private static final double OVERSPEED_DECAY = 260;
     private static final double WALL_SPEED_KEEP = 0.4;
     private static final double MIN_STEER_FACTOR = 0.4;
+
     private final String name;
     private final double maxSpeed;
     private final double acceleration;
@@ -211,3 +212,4 @@ public abstract class Vehicle {
         double size = (length + width) / 2;
         return Rect.centered(x, y, size, size);
     }
+}
