@@ -1,0 +1,10 @@
+build/
+dist/
+lib/javafx-sdk-*/
+nbproject/private/
+runtime_error.log
+java_main_reached.log
+javafx_start_reached.log
+hs_err_pid*.log
+*.class
+.DS_Store

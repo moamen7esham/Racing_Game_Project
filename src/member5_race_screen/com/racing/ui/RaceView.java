@@ -21,7 +21,6 @@ import java.util.Arrays;
 import java.util.List;
 
 public class RaceView extends BorderPane {
-    private final Scene scene;
     private final Race race;
     private final Canvas canvas = new Canvas(Track.WIDTH, Track.HEIGHT);
     private final TrackRenderer renderer = new TrackRenderer(canvas.getGraphicsContext2D());
@@ -35,8 +34,6 @@ public class RaceView extends BorderPane {
     private AnimationTimer timer;
 
     public RaceView(Scene scene, RaceConfig config, Runnable onRestart, Runnable onMenu) {
-        this.scene = scene;
-
         List<Player> players = Arrays.asList(
                 new Player("Player 1", config.getPlayer1().create()),
                 new Player("Player 2", config.getPlayer2().create()));

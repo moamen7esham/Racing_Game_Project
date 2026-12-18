@@ -2,7 +2,6 @@ package com.racing.ui;
 
 import com.racing.model.Bike;
 import com.racing.model.Player;
-import com.racing.model.SportsCar;
 import com.racing.model.Truck;
 import com.racing.model.Vehicle;
 import javafx.scene.canvas.GraphicsContext;
