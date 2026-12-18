@@ -90,4 +90,25 @@ public class RaceView extends BorderPane {
         stage.getChildren().addAll(canvas, countdownLabel, winnerPopup);
         return stage;
     }
+
+    public void start() {
+        controls.attach();
+
+        timer = new AnimationTimer() {
+            private long last = 0;
+
+            @Override
+            public void handle(long now) {
+                if (last == 0) {
+                    last = now;
+                    return;
+                }
+                double dt = Math.min((now - last) / 1_000_000_000.0, 0.05);
+                last = now;
+                frame(dt);
+            }
+        };
+        timer.start();
+    }
+
 }
