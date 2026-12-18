@@ -102,4 +102,26 @@ public class Race {
 
         updateProgress(player);
     }
+
+    private void updateProgress(Player player) {
+        Vehicle v = player.getVehicle();
+        Rect bounds = v.getBounds();
+
+        int next = v.getCheckpointIndex();
+        if (next < track.getCheckpointCount() && bounds.intersects(track.getCheckpoint(next))) {
+            v.passCheckpoint();
+        }
+
+        if (v.getCheckpointIndex() == track.getCheckpointCount()
+                && bounds.intersects(track.getFinishLine())) {
+            v.completeLap();
+            if (v.getLapsCompleted() >= totalLaps && !player.hasFinished()) {
+                player.markFinished(raceTime);
+                if (winner == null) {
+                    winner = player;
+                    state = State.FINISHED;
+                }
+            }
+        }
+    }
 }
