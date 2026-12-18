@@ -124,4 +124,14 @@ public class Race {
             }
         }
     }
+
+    public String getCountdownText() {
+        if (state == State.COUNTDOWN) {
+            return String.valueOf((int) Math.ceil(countdownRemaining));
+        }
+        if (state == State.RACING && raceTime < GO_DISPLAY_SECONDS) {
+            return "GO!";
+        }
+        return "";
+    }
 }
