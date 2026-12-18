@@ -44,6 +44,13 @@ public class Track {
         public double getHeading() { return heading; }
     }
 
+    private final Rect outerRoad;
+    private final Rect island;
+    private final Rect finishLine;
+    private final List<Rect> checkpoints;
+    private final List<TrackObject> objects;
+    private final List<StartPosition> startPositions;
+
     public static Track createDefault() {
         Rect outer = new Rect(10, 10, 1180, 780);
         Rect island = new Rect(370, 290, 460, 220);
