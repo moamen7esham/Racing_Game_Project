@@ -16,3 +16,7 @@ package com.racing.model;
         super("Bike", 360, 220, 3.0, 36, 14);
     }
 
+    @Override
+    public void onCollision(Obstacle obstacle) {
+        reduceSpeedByFraction(obstacle.getImpact() * IMPACT_FACTOR);
+    }
