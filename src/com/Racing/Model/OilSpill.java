@@ -8,3 +8,6 @@ package com.racing.model;
  *
  * @author User
  */
+public class OilSpill extends TrackObject {
+    private static final double DURATION_SECONDS = 1.0;
+
