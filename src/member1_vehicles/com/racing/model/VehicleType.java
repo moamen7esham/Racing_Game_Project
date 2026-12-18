@@ -29,3 +29,8 @@ public enum VehicleType {
         }
     }
 
+    @Override
+    public String toString() {
+        return displayName;
+    }
+}
