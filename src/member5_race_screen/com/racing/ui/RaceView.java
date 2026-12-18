@@ -111,4 +111,10 @@ public class RaceView extends BorderPane {
         timer.start();
     }
 
+    public void stop() {
+        if (timer != null) {
+            timer.stop();
+        }
+        controls.detach();
+    }
 }
