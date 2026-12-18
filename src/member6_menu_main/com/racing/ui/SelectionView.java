@@ -124,3 +124,16 @@ public class SelectionView extends VBox {
         VehicleType getSelected() {
             return chooser.getValue();
         }
+
+        private void refresh() {
+            Vehicle v = chooser.getValue().create();
+            speedBar.setProgress(v.getMaxSpeed() / MAX_SPEED);
+            accelerationBar.setProgress(v.getAcceleration() / MAX_ACCELERATION);
+            handlingBar.setProgress(v.getHandling() / MAX_HANDLING);
+            special.setText("Special: " + v.getSpecialEffect());
+
+            GraphicsContext g = previewCanvas.getGraphicsContext2D();
+            g.clearRect(0, 0, previewCanvas.getWidth(), previewCanvas.getHeight());
+            TrackRenderer.drawVehiclePreview(g, v, Color.web(colorHex),
+                    previewCanvas.getWidth() / 2, previewCanvas.getHeight() / 2, 2.2);
+        }
