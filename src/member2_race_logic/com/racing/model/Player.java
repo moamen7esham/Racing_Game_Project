@@ -18,4 +18,6 @@ public class Player {
         this.name = name;
         this.vehicle = vehicle;
     }
+
+    public String getName() { return name; }
 }
