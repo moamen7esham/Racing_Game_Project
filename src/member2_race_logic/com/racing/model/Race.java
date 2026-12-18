@@ -49,4 +49,25 @@ public class Race {
             this.players.get(i).getVehicle().resetTo(p.getX(), p.getY(), p.getHeading());
         }
     }
+
+    public void update(double dt) {
+        switch (state) {
+            case COUNTDOWN:
+                countdownRemaining -= dt;
+                if (countdownRemaining <= 0) {
+                    state = State.RACING;
+                    raceTime = 0;
+                }
+                break;
+            case RACING:
+                raceTime += dt;
+                for (Player player : players) {
+                    updatePlayer(player, dt);
+                }
+                break;
+            case FINISHED:
+            default:
+                break;
+        }
+    }
 }
