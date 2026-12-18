@@ -35,3 +35,8 @@ public final class Rect {
     public double getCenterX() { return x + width / 2; }
     public double getCenterY() { return y + height / 2; }
 
+    public boolean intersects(Rect o) {
+        return x < o.x + o.width && x + width > o.x
+                && y < o.y + o.height && y + height > o.y;
+    }
+
