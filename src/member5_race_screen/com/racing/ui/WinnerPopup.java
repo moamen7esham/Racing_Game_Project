@@ -47,4 +47,5 @@ class WinnerPopup extends VBox p
         winnerTime.setText("Total time: " + Race.formatTime(winner.getFinishTime()));
         setVisible(true);
     }
+
 }
