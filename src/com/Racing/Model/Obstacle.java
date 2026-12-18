@@ -17,3 +17,8 @@ public class Obstacle extends TrackObject {
         this(centerX, centerY, DEFAULT_IMPACT);
     }
 
+    public Obstacle(double centerX, double centerY, double impact) {
+        super(centerX, centerY, 26, 26);
+        this.impact = impact;
+    }
+
