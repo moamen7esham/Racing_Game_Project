@@ -22,3 +22,7 @@ public final class Rect {
     }
 
     
+    public static Rect centered(double cx, double cy, double width, double height) {
+        return new Rect(cx - width / 2, cy - height / 2, width, height);
+    }
+
