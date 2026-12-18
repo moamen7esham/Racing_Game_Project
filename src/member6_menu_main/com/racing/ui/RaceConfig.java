@@ -8,3 +8,11 @@ package com.racing.ui;
  *
  * @author User
  */
+
+
+import com.racing.model.VehicleType;
+
+public class RaceConfig {
+    private final VehicleType player1;
+    private final VehicleType player2;
+    private final int laps;
