@@ -51,6 +51,19 @@ public class Track {
     private final List<TrackObject> objects;
     private final List<StartPosition> startPositions;
 
+    public Track(Rect outerRoad, Rect island, Rect finishLine, List<Rect> checkpoints,
+                 List<TrackObject> objects, List<StartPosition> startPositions) {
+        if (checkpoints.size() < 4 || checkpoints.size() > 6) {
+            throw new IllegalArgumentException("A track needs 4 to 6 checkpoints");
+        }
+        this.outerRoad = outerRoad;
+        this.island = island;
+        this.finishLine = finishLine;
+        this.checkpoints = new ArrayList<>(checkpoints);
+        this.objects = new ArrayList<>(objects);
+        this.startPositions = new ArrayList<>(startPositions);
+    }
+
     public static Track createDefault() {
         Rect outer = new Rect(10, 10, 1180, 780);
         Rect island = new Rect(370, 290, 460, 220);
