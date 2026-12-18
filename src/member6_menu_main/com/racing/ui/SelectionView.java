@@ -67,3 +67,17 @@ public class SelectionView extends VBox {
 
         getChildren().addAll(title, panels, lapsBox, start);
     }
+
+    private static class PlayerPanel extends VBox {
+        private static final double MAX_SPEED = maxOf(0);
+        private static final double MAX_ACCELERATION = maxOf(1);
+        private static final double MAX_HANDLING = maxOf(2);
+
+        private final String colorHex;
+        private final Canvas previewCanvas = new Canvas(240, 95);
+        private final ComboBox<VehicleType> chooser;
+        private final ProgressBar speedBar = new ProgressBar();
+        private final ProgressBar accelerationBar = new ProgressBar();
+        private final ProgressBar handlingBar = new ProgressBar();
+        private final Label special = new Label();
+
