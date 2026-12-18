@@ -55,3 +55,15 @@ public abstract class Vehicle {
     public abstract void onCollision(Obstacle obstacle);
 
     public abstract String getSpecialEffect();
+
+    public void update(double dt, DriveInput input, boolean onGrass) {
+        boostTimer = Math.max(0, boostTimer - dt);
+        controlLossTimer = Math.max(0, controlLossTimer - dt);
+        double previousSpeed = speed;
+
+        double limit = maxSpeed * (boostTimer > 0 ? BOOST_MULTIPLIER : 1.0)
+                * (onGrass ? GRASS_FACTOR : 1.0);
+        double reverseLimit = maxSpeed * REVERSE_FACTOR * (onGrass ? GRASS_FACTOR : 1.0);
+
+        if (controlLossTimer > 0) {
+            speed = moveToward(speed, 0, SLIDE_FRICTION * dt);
