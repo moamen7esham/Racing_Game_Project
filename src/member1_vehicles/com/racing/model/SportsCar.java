@@ -20,3 +20,9 @@ public class SportsCar extends Vehicle {
         reduceSpeedByFraction(obstacle.getImpact());
         loseControl(CONTROL_LOSS_SECONDS);
     }
+
+    @Override
+    public String getSpecialEffect() {
+        return "Loses control after hitting an obstacle";
+    }
+}
