@@ -21,3 +21,20 @@ public abstract class Vehicle {
     private static final double OVERSPEED_DECAY = 260;
     private static final double WALL_SPEED_KEEP = 0.4;
     private static final double MIN_STEER_FACTOR = 0.4;
+    private final String name;
+    private final double maxSpeed;
+    private final double acceleration;
+    private final double handling;
+    private final double length;
+    private final double width;
+
+    private double x;
+    private double y;
+    private double heading;
+    private double speed;
+
+    private int lapsCompleted;
+    private int checkpointIndex;
+
+    private double boostTimer;
+    private double controlLossTimer;
