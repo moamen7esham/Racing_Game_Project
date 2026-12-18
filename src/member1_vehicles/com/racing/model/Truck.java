@@ -22,3 +22,8 @@ public class Truck extends Vehicle {
         reduceSpeedByFraction(obstacle.getImpact() * IMPACT_FACTOR);
     }
 
+    @Override
+    public String getSpecialEffect() {
+        return "Obstacles slow it down much less";
+    }
+}
