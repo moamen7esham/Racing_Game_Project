@@ -92,3 +92,15 @@ public abstract class Vehicle {
         x += Math.cos(heading) * speed * dt;
         y += Math.sin(heading) * speed * dt;
     }
+
+    private void steer(double dt, DriveInput input) {
+        double direction = (input.isRight() ? 1 : 0) - (input.isLeft() ? 1 : 0);
+        if (direction == 0 || Math.abs(speed) < 1) {
+            return;
+        }
+        double speedFactor = Math.max(MIN_STEER_FACTOR,
+                Math.min(1.0, Math.abs(speed) / (maxSpeed * 0.35)));
+        double reverse = speed >= 0 ? 1 : -1;
+        heading += direction * reverse * handling * speedFactor * dt;
+        heading = normalizeAngle(heading);
+    }
