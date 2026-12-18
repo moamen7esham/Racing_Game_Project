@@ -8,3 +8,8 @@ package com.racing.model;
  *
  * @author User
  */
+public enum TrackObjectType {
+    OBSTACLE,
+    BOOST,
+    OIL_SPILL
+}
