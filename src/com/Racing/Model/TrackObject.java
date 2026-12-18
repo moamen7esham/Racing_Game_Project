@@ -33,3 +33,7 @@ public abstract class TrackObject {
     public double getHeight() { return height; }
 
    
+    public boolean isActive() { return active; }
+
+    protected void deactivate() { active = false; }
+
