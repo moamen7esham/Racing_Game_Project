@@ -117,4 +117,18 @@ public class RaceView extends BorderPane {
         }
         controls.detach();
     }
+
+    private void frame(double dt) {
+        List<Player> players = race.getPlayers();
+        controls.applyTo(players);
+
+        race.update(dt);
+        renderer.render(race);
+        updateHud();
+
+        if (race.getState() == Race.State.FINISHED) {
+            winnerPopup.show(race.getWinner());
+            timer.stop();
+        }
+    }
 }
