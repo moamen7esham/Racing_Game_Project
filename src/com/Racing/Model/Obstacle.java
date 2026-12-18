@@ -8,3 +8,8 @@ package com.racing.model;
  *
  * @author User
  */
+public class Obstacle extends TrackObject {
+    private static final double DEFAULT_IMPACT = 0.45;
+
+    private final double impact;
+
