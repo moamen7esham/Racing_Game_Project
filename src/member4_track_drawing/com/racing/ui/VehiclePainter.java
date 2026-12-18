@@ -115,3 +115,24 @@
         g.fillRect(length / 2 - 3, -width / 2 + 3, 3, 6);
         g.fillRect(length / 2 - 3, width / 2 - 9, 3, 6);
     }
+    private static void drawBike(GraphicsContext g, double length, double width, Color color) {
+        g.setFill(Color.BLACK);
+        g.fillRoundRect(-length / 2, -3, length * 0.3, 6, 3, 3);
+        g.fillRoundRect(length / 2 - length * 0.3, -3, length * 0.3, 6, 3, 3);
+
+        g.setFill(color);
+        g.fillRoundRect(-length * 0.35, -width / 2, length * 0.7, width, 8, 8);
+        g.setStroke(Color.WHITE);
+        g.setLineWidth(1.5);
+        g.strokeRoundRect(-length * 0.35, -width / 2, length * 0.7, width, 8, 8);
+
+        g.setStroke(Color.LIGHTGRAY);
+        g.setLineWidth(2.5);
+        g.strokeLine(length * 0.15, -width / 2 - 4, length * 0.15, width / 2 + 4);
+
+        g.setFill(Color.web("#0d1117"));
+        g.fillOval(-length * 0.15, -width * 0.35, length * 0.25, width * 0.7);
+
+        g.setFill(Color.web("#fff3b0"));
+        g.fillOval(length * 0.32, -2.5, 4, 5);
+    }
