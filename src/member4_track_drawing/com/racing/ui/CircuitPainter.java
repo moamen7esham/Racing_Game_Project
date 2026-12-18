@@ -77,3 +77,14 @@
         gc.setLineDashOffset(0);
         gc.setLineDashes((double[]) null);
     }
+    private void drawFinishLine(Rect line) {
+        double cell = 10;
+        int cols = (int) Math.round(line.getWidth() / cell);
+        int rows = (int) Math.round(line.getHeight() / cell);
+        for (int row = 0; row < rows; row++) {
+            for (int col = 0; col < cols; col++) {
+                gc.setFill((row + col) % 2 == 0 ? Color.WHITE : Color.web("#0d1117"));
+                gc.fillRect(line.getX() + col * cell, line.getY() + row * cell, cell, cell);
+            }
+        }
+    }
