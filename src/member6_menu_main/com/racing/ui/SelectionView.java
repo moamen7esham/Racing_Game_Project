@@ -81,3 +81,16 @@ public class SelectionView extends VBox {
         private final ProgressBar handlingBar = new ProgressBar();
         private final Label special = new Label();
 
+        PlayerPanel(String name, String controls, String colorHex, VehicleType initial) {
+            this.colorHex = colorHex;
+            setSpacing(12);
+            setPadding(new Insets(18));
+            setPrefWidth(340);
+            setStyle("-fx-background-color: rgba(255,255,255,0.04); -fx-background-radius: 12;"
+                    + "-fx-border-color: " + colorHex + "; -fx-border-width: 3; -fx-border-radius: 12;");
+
+            Label heading = new Label(name);
+            heading.setStyle("-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: " + colorHex + ";");
+            Label controlsLabel = new Label("Controls: " + controls);
+            controlsLabel.setStyle("-fx-text-fill: #8b949e;");
+
