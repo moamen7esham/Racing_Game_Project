@@ -31,3 +31,10 @@ import javafx.scene.paint.Color;
 
 import java.util.function.Consumer;
 
+public class SelectionView extends VBox {
+
+    public SelectionView(Consumer<RaceConfig> onStart) {
+        setAlignment(Pos.CENTER);
+        setSpacing(22);
+        setPadding(new Insets(24));
+        setStyle("-fx-background-color: linear-gradient(to bottom, #0d1117, #161b22);");
