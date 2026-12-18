@@ -26,3 +26,5 @@ package com.racing.model;
         return "Hitting an obstacle costs more speed";
     }
 }
+
+
