@@ -1,0 +1,16 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.racing.model;
+
+/**
+ *
+ * @author User
+ */
+public class Player {
+    private final String name;
+    private final Vehicle vehicle;
+    private final DriveInput input = new DriveInput();
+    private double finishTime = -1;
+}
