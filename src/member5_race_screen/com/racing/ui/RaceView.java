@@ -54,4 +54,40 @@ public class RaceView extends BorderPane {
         controls = new KeyboardControls(scene, renderer::toggleDebug);
     }
 
+    private HBox buildHudBar() {
+        timerLabel.setStyle("-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #e6edf3;"
+                + "-fx-font-family: 'Monospaced';");
+        VBox timerBox = new VBox(timerLabel);
+        timerBox.setAlignment(Pos.CENTER);
+
+        Region left = new Region();
+        Region right = new Region();
+        HBox.setHgrow(left, Priority.ALWAYS);
+        HBox.setHgrow(right, Priority.ALWAYS);
+
+        HBox bar = new HBox(12, hud1, left, timerBox, right, hud2);
+        bar.setAlignment(Pos.CENTER);
+        bar.setPadding(new Insets(8, 14, 8, 14));
+        bar.setStyle("-fx-background-color: #161b22; -fx-border-color: #30363d; -fx-border-width: 0 0 2 0;");
+        return bar;
+    }
+
+    private StackPane buildStage() {
+        StackPane stage = new StackPane();
+        stage.setStyle("-fx-background-color: #0d1117;");
+        stage.setMinSize(0, 0);
+
+        NumberBinding scale = Bindings.min(
+                stage.widthProperty().divide(Track.WIDTH),
+                stage.heightProperty().divide(Track.HEIGHT));
+        canvas.scaleXProperty().bind(scale);
+        canvas.scaleYProperty().bind(scale);
+
+        countdownLabel.setStyle("-fx-font-size: 150px; -fx-font-weight: bold; -fx-text-fill: #00f5d4;"
+                + "-fx-effect: dropshadow(gaussian, #0d1117, 16, 0.8, 0, 0);");
+        countdownLabel.setMouseTransparent(true);
+
+        stage.getChildren().addAll(canvas, countdownLabel, winnerPopup);
+        return stage;
+    }
 }
