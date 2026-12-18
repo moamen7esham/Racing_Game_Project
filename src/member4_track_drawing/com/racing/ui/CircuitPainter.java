@@ -59,3 +59,10 @@
         gc.setFont(Font.font("Monospaced", FontWeight.BOLD, 13));
         gc.fillText("RESTRICTED ZONE", island.getCenterX(), island.getCenterY() + 20);
     }
+    private void drawRoadArrows(Rect outer, Rect island) {
+        gc.setFill(Color.color(1, 1, 1, 0.14));
+        gc.setFont(Font.font("Arial", FontWeight.BOLD, 34));
+        gc.setTextAlign(TextAlignment.CENTER);
+        gc.fillText(">>>", (outer.getCenterX() + 220), (island.getMaxY() + outer.getMaxY()) / 2 + 12);
+        gc.fillText("<<<", (outer.getCenterX() - 60), (outer.getY() + island.getY()) / 2 + 12);
+    }
